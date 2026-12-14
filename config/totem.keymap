@@ -4,8 +4,8 @@
  */
 
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
 #define BASE 0
@@ -24,12 +24,14 @@
 };
 
 /* 마우스 이동 속도 및 가속 조절 (필요시 값만 수정) */
+
 &mmv {
     time-to-max-speed-ms = <400>;
     acceleration-exponent = <1>;
 };
 
 /* 마우스 스크롤 속도 및 가속 조절 */
+
 &msc {
     time-to-max-speed-ms = <300>;
     acceleration-exponent = <0>;
@@ -40,6 +42,7 @@
         compatible = "zmk,combos";
 
         /* D + F = Tab */
+
         combo_tab {
             timeout-ms = <35>;
             key-positions = <12 13>;
@@ -47,6 +50,7 @@
         };
 
         /* J + K = Enter */
+
         combo_enter {
             timeout-ms = <35>;
             key-positions = <16 17>;
@@ -54,6 +58,7 @@
         };
 
         /* L + ; = ' (작은따옴표) */
+
         combo_sqt {
             timeout-ms = <35>;
             key-positions = <18 19>;
@@ -65,6 +70,7 @@
         compatible = "zmk,conditional-layers";
 
         /* SYM(2) + NAV(1) 동시 홀드 시 NUM(3) 레이어 자동 활성화 */
+
         tri_layer {
             if-layers = <NAV SYM>;
             then-layer = <NUM>;
@@ -77,40 +83,40 @@
         base_layer {
             label = "BASE";
             bindings = <
-                &kp Q    &kp W    &kp E    &kp R    &kp T           &kp Y    &kp U    &kp I     &kp O     &kp P
-                &kp A    &kp S    &kp D    &kp F    &kp G           &kp H    &kp J    &kp K     &kp L     &kp SEMI
-    &kp ESC     &kp Z    &kp X    &kp C    &kp V    &kp B           &kp N    &kp M    &kp COMMA &kp DOT   &kp FSLH  &kp BSPC
-                                  &kp LCTRL &mo SYM &mo NAV         &kp SPACE &sk RSHFT &kp LGUI
+         &kp Q  &kp W  &kp E      &kp R    &kp T      &kp Y      &kp U      &kp I      &kp O    &kp P
+         &kp A  &kp S  &kp D      &kp F    &kp G      &kp H      &kp J      &kp K      &kp L    &kp SEMI
+&kp ESC  &kp Z  &kp X  &kp C      &kp V    &kp B      &kp N      &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp BSPC
+                       &kp LCTRL  &mo SYM  &mo NAV    &kp SPACE  &sk RSHFT  &kp LGUI
             >;
         };
 
         nav_layer {
             label = "NAV";
             bindings = <
-                &kp LC(Z)        &kp LC(X)      &kp LC(C)     &kp LC(V)     &kp LC(Y)       &msc SCRL_DOWN &msc SCRL_UP &msc SCRL_LEFT &msc SCRL_RIGHT &kp DEL
-                &kp LCTRL        &kp LALT       &kp LGUI      &kp LSHFT     &none           &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT &kp ENTER
-    &trans      &kp LC(LS(TAB))  &kp LC(TAB)    &kp LC(W)     &kp LC(T)     &none           &mkp LCLK      &mkp RCLK      &none          &none           &none     &trans
-                                                &trans        &trans        &trans          &mkp LCLK      &mkp RCLK      &kp RALT
+        &kp LC(Z)        &kp LC(X)    &kp LC(C)  &kp LC(V)  &kp LC(Y)    &msc SCRL_DOWN  &msc SCRL_UP    &msc SCRL_LEFT  &msc SCRL_RIGHT  &kp DEL
+        &kp LCTRL        &kp LALT     &kp LGUI   &kp LSHFT  &kp TAB      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT  &kp ENTER
+&trans  &kp LC(LS(TAB))  &kp LC(TAB)  &kp LC(W)  &kp LC(T)  &mkp LCLK    &mkp LCLK       &mkp RCLK       &none           &none            &none      &trans
+                                      &trans     &trans     &trans       &mkp LCLK       &mkp RCLK       &kp RALT
             >;
         };
 
         sym_layer {
             label = "SYM";
             bindings = <
-                &kp EXCL  &kp AT    &kp HASH  &kp DLLR  &kp PRCNT       &kp CARET &kp AMPS  &kp ASTRK &kp UNDER &kp PLUS
-                &kp TILDE &kp GRAVE &kp SQT   &kp DQT   &kp BSLH        &kp PIPE  &kp LPAR  &kp RPAR  &kp MINUS &kp EQUAL
-    &trans      &kp LT    &kp GT    &kp FSLH  &kp QMARK &kp COLON       &kp SEMI  &kp LBKT  &kp RBKT  &kp LBRC  &kp RBRC  &trans
-                                    &trans    &trans    &trans          &trans    &trans    &trans
+        &kp EXCL   &kp AT     &kp HASH  &kp DLLR   &kp PRCNT    &kp CARET  &kp AMPS  &kp ASTRK  &kp UNDER  &kp PLUS
+        &kp TILDE  &kp GRAVE  &kp SQT   &kp DQT    &kp BSLH     &kp PIPE   &kp LPAR  &kp RPAR   &kp MINUS  &kp EQUAL
+&trans  &kp LT     &kp GT     &kp FSLH  &kp QMARK  &kp COLON    &kp SEMI   &kp LBKT  &kp RBKT   &kp LBRC   &kp RBRC   &trans
+                              &trans    &trans     &trans       &trans     &trans    &trans
             >;
         };
 
         num_layer {
             label = "NUM";
             bindings = <
-                &kp F1       &kp F2       &kp F3       &kp F4   &kp F5          &kp FSLH  &kp N7  &kp N8  &kp N9  &kp MINUS
-                &kp F6       &kp F7       &kp F8       &kp F9   &kp F10         &kp ASTRK &kp N4  &kp N5  &kp N6  &kp PLUS
-    &bt BT_CLR  &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &kp F11  &kp F12         &kp N0    &kp N1  &kp N2  &kp N3  &kp EQUAL &kp DOT
-                                          &trans       &trans   &trans          &trans    &trans  &trans
+            &kp F1        &kp F2        &kp F3        &kp F4   &kp F5     &kp FSLH   &kp N7  &kp N8  &kp N9  &kp MINUS
+            &kp F6        &kp F7        &kp F8        &kp F9   &kp F10    &kp ASTRK  &kp N4  &kp N5  &kp N6  &kp PLUS
+&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &kp F11  &kp F12    &kp N0     &kp N1  &kp N2  &kp N3  &kp EQUAL  &kp DOT
+                                        &trans        &trans   &trans     &trans     &trans  &trans
             >;
         };
     };
